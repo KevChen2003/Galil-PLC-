@@ -29,3 +29,24 @@ Galil::~Galil() {
 	delete Functions;
 }
 
+void Galil::DigitalOutput(uint16_t value) {
+	std::string command = "OP " + std::to_string(value) + ";";
+	Functions->GCommand(g, command.c_str(), buffer, buffer_len, &num_bytes);
+}
+
+void Galil::DigitalByteOutput(bool bank, uint8_t value) {
+	std::string command;
+	if (bank == 0) {
+		// low bits
+		command = "OP " + std::to_string(value) + ";";
+	}
+	else {
+		// high bits
+		command = "OP " + std::to_string(value) + "0;";
+	}
+	Functions->GCommand(g, command.c_str(), buffer, buffer_len, &num_bytes);
+}
+
+uint16_t Galil::DigitalInput() {
+	GReturn response = Functions->GCommand(g, "@IN;", buffer, buffer_len, &num_bytes);
+}
