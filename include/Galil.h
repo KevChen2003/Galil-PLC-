@@ -132,6 +132,9 @@ protected:
 	GCon g;							// Connection handle for the Galil, passed through most Galil function calls
 	double ControlParameters[3];	// Contains the controller gain values: K_p, K_i, K_d in that order 
 	int setPoint;					// Control Setpoint
-
+	std::string defaultAddress = "192.168.0.120 -d";
+	char buffer[2048];
+	int buffer_len = sizeof(buffer);
+	GSize num_bytes = 0;
 	// TODO: Add any new data members or functions BELOW (DO NOT ADD THEM ABOVE THIS LINE)
 };
