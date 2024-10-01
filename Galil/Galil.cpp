@@ -29,9 +29,10 @@ Galil::~Galil() {
 	// delete Functions;
 
 	// comment out for now, but it should be here it's just a memory issue that needs to be addressed
-	if (Functions) {
-		delete Functions; // only delete Functions if it was dynamically allocated
-	}
+	// comment out if not using default constructor 
+	// if (Functions) {
+	// 	delete Functions; // only delete Functions if it was dynamically allocated
+	// }
 }
 
 void Galil::DigitalOutput(uint16_t value) {
