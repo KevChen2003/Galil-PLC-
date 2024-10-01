@@ -49,4 +49,5 @@ void Galil::DigitalByteOutput(bool bank, uint8_t value) {
 
 uint16_t Galil::DigitalInput() {
 	GReturn response = Functions->GCommand(g, "@IN;", buffer, buffer_len, &num_bytes);
+	return 0;
 }
