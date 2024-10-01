@@ -7,8 +7,7 @@ int main(void) {
 	//Galil myGalil = Galil(&funcs, "192.168.0.120 -d");
 	Galil myGalil(&funcs, "192.168.0.120 -d");
 
-	uint16_t value = 0xFF00;
-	myGalil.DigitalOutput(value);
+	myGalil.DigitalOutput(1);
 
 	return 0;
 }
