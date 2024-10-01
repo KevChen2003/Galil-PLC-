@@ -36,7 +36,14 @@ Galil::~Galil() {
 }
 
 void Galil::DigitalOutput(uint16_t value) {
-	std::string command = "OP " + std::to_string(value) + ";";
+	uint8_t low_bytes = value & 0x00FF;
+	uint8_t high_bytes = (value >> 8) & 0xFF;
+	//std::string command_low = "OP " + std::to_string(low_bytes) + ";";
+	//Functions->GCommand(g, command_low.c_str(), buffer, buffer_len, &num_bytes);
+	//std::string command_high = "OP " + std::to_string(high_bytes) + "0;";
+	//Functions->GCommand(g, command_high.c_str(), buffer, buffer_len, &num_bytes);
+
+	std::string command = "OP " + std::to_string(low_bytes) + "," + std::to_string(high_bytes) + ";";
 	Functions->GCommand(g, command.c_str(), buffer, buffer_len, &num_bytes);
 }
 
