@@ -57,6 +57,51 @@ void Galil::DigitalByteOutput(bool bank, uint8_t value) {
 }
 
 uint16_t Galil::DigitalInput() {
-	GReturn response = Functions->GCommand(g, "@IN;", buffer, buffer_len, &num_bytes);
-	return 0;
+	std::string value = "";
+
+	for (int i = 0; i <= 15; i++) {
+		std::string command = "MG @IN[" + std::to_string(i) + "]; ";
+		GReturn response = Functions->GCommand(g, command.c_str(), buffer, buffer_len, &num_bytes);
+		// std::cout << buffer;
+		if (response == G_NO_ERROR) {
+
+			int start;
+
+			std::string buffer_str;
+			buffer_str = buffer;
+
+			if (buffer_str[0] == ' ') {
+				start = 1;
+			}
+			else {
+				start = 0;
+			}
+
+			if (start == 1) {
+				std::string val = buffer_str.substr(start, buffer_str.find('.') - 1);
+				value += val;
+			}
+			else {
+				std::cout << 'hi' << '\n';
+				std::cout << buffer[0];
+			}
+		}
+		else {
+			throw std::runtime_error("Error reading digital input.");
+		}
+	}
+	std::cout << value << '\n';
+	// return 0;
+	return std::stoi(value, nullptr, 2);
+	/*
+	GReturn response = Functions->GCommand(g, "MG @IN[7];", buffer, buffer_len, &num_bytes);
+	if (response == G_NO_ERROR) {
+		std::cout << buffer << '\n';
+		return 0;
+		// return std::stoi(buffer);
+	}
+	else {
+		throw std::runtime_error("Error reading digital input.");
+	}
+	*/
 }
