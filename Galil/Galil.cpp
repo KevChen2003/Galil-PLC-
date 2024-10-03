@@ -158,10 +158,11 @@ bool Galil::CheckSuccessfulWrite() {
 	*/ 
 
 	// buffer stores last response, if it has a '?', then it was an invalid command
+	// When the command is acceptable it gives you \n (from forums)
 	for (int i = 0; i < num_bytes; i++) {
-		if (buffer[i] == '?') {
-			return 0;
+		if (buffer[i] == '\n') {
+			return 1;
 		}
 	}
-	return 1;
+	return 0;
 }

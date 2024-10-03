@@ -18,7 +18,7 @@ int main(void) {
 
 	// std::cout << myGalil.DigitalByteInput(1) << '\n';
 
-	// myGalil.SendUnsuccessfulCommand();
+	myGalil.SendUnsuccessfulCommand();
 
 	std::cout << myGalil.CheckSuccessfulWrite() << '\n';
 
