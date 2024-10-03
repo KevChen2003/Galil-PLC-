@@ -2,7 +2,7 @@
 
 Galil::Galil() {
 	Functions = new EmbeddedFunctions();
-	Functions->GOpen(defaultAddress.c_str(), &g);
+	response = Functions->GOpen(defaultAddress.c_str(), &g);
 
 	ControlParameters[0] = 1.0;
 	ControlParameters[1] = 0.0;
@@ -13,7 +13,7 @@ Galil::Galil() {
 Galil::Galil(EmbeddedFunctions* Funcs, GCStringIn address) : Galil() {
 	this->Functions = Funcs; 
 	this->defaultAddress = address;
-	Functions->GOpen(defaultAddress.c_str(), &g);
+	response = Functions->GOpen(defaultAddress.c_str(), &g);
 }
 
 Galil::Galil(const Galil& other) {
@@ -21,11 +21,11 @@ Galil::Galil(const Galil& other) {
 	std::string defaultAddress = other.defaultAddress;
 	setPoint = other.setPoint;
 	std::copy(std::begin(other.ControlParameters), std::end(other.ControlParameters), std::begin(this->ControlParameters));
-	Functions->GOpen(defaultAddress.c_str(), &g);
+	response = Functions->GOpen(defaultAddress.c_str(), &g);
 }
 
 Galil::~Galil() {
-	Functions->GClose(g);
+	response = Functions->GClose(g);
 	// delete Functions;
 
 	// comment out for now, but it should be here it's just a memory issue that needs to be addressed
@@ -40,7 +40,7 @@ void Galil::DigitalOutput(uint16_t value) {
 	uint8_t high_bytes = (value >> 8) & 0xFF;
 
 	std::string command = "OP " + std::to_string(low_bytes) + "," + std::to_string(high_bytes) + ";";
-	Functions->GCommand(g, command.c_str(), buffer, buffer_len, &num_bytes);
+	response = Functions->GCommand(g, command.c_str(), buffer, buffer_len, &num_bytes);
 }
 
 void Galil::DigitalByteOutput(bool bank, uint8_t value) {
@@ -53,7 +53,7 @@ void Galil::DigitalByteOutput(bool bank, uint8_t value) {
 		// high bits
 		command = "OP 0," + std::to_string(value) + ";";
 	}
-	Functions->GCommand(g, command.c_str(), buffer, buffer_len, &num_bytes);
+	response = Functions->GCommand(g, command.c_str(), buffer, buffer_len, &num_bytes);
 }
 
 uint16_t Galil::DigitalInput() {
@@ -103,7 +103,7 @@ uint8_t Galil::DigitalByteInput(bool bank) {
 
 bool Galil::DigitalBitInput(uint8_t bit) {
 	std::string command = "MG @IN[" + std::to_string(bit) + "]; ";
-	GReturn response = Functions->GCommand(g, command.c_str(), buffer, buffer_len, &num_bytes);
+	response = Functions->GCommand(g, command.c_str(), buffer, buffer_len, &num_bytes);
 	// std::cout << buffer; 
 	if (response == G_NO_ERROR) {
 
@@ -145,24 +145,27 @@ bool Galil::DigitalBitInput(uint8_t bit) {
 }
 
 void Galil::SendUnsuccessfulCommand() {
-	Functions->GCommand(g, "abcde;", buffer, buffer_len, &num_bytes);
+	response = Functions->GCommand(g, "abcde;", buffer, buffer_len, &num_bytes);
 }
 
 bool Galil::CheckSuccessfulWrite() {
-	/*
-	Functions->GCommand(g, "abcde;", buffer, buffer_len, &num_bytes);
-	GReturn response = Functions->GCommand(g, "TC 1;", buffer, buffer_len, &num_bytes);
-	if (response == G_NO_ERROR) {
-		std::cout << buffer;
-	}
-	*/ 
-
 	// buffer stores last response, if it has a '?', then it was an invalid command
 	// When the command is acceptable it gives you \n (from forums)
+	if (response != G_NO_ERROR) {
+		return 0;
+	}
+	/*
 	for (int i = 0; i < num_bytes; i++) {
 		if (buffer[i] == '\n') {
 			return 1;
 		}
 	}
 	return 0;
+	*/
+	for (int i = 0; i < num_bytes; i++) {
+		if (buffer[i] == '?') {
+			return 0;
+		}
+	}
+	return 1;
 }

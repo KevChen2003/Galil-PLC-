@@ -137,5 +137,6 @@ protected:
 	char buffer[2048];
 	int buffer_len = sizeof(buffer);
 	GSize num_bytes = 0;
+	GReturn response;
 	// TODO: Add any new data members or functions BELOW (DO NOT ADD THEM ABOVE THIS LINE)
 };
