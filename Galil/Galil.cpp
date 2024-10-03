@@ -92,3 +92,46 @@ uint16_t Galil::DigitalInput() {
 	return std::stoi(value, nullptr, 2);
 	// return 0;
 }
+
+bool Galil::DigitalBitInput(uint8_t bit) {
+	std::string command = "MG @IN[" + std::to_string(bit) + "]; ";
+	GReturn response = Functions->GCommand(g, command.c_str(), buffer, buffer_len, &num_bytes);
+	// std::cout << buffer; 
+	if (response == G_NO_ERROR) {
+
+		int start;
+
+		std::string buffer_str;
+		buffer_str = buffer;
+
+		if (buffer_str[0] == ' ') {
+			start = 1;
+		}
+		else {
+			start = 0;
+		}
+
+		if (start == 1) {
+			std::string val = buffer_str.substr(start, buffer_str.find('.') - 1);
+			// return std::stoi(val);
+			if (val == "1") {
+				return 1;
+			}
+			else {
+				return 0;
+			}
+		}
+		else {
+			// return std::stoi(std::to_string(buffer[0]));
+			if (buffer[0] == '1') {
+				return 1;
+			}
+			else {
+				return 0;
+			}
+		}
+	}
+	else {
+		throw std::runtime_error("Error reading digital input.");
+	}
+}

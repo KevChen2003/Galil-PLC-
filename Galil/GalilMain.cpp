@@ -7,12 +7,14 @@ int main(void) {
 	//Galil myGalil = Galil(&funcs, "192.168.0.120 -d");
 	Galil myGalil(&funcs, "192.168.0.120 -d");
 
-	// myGalil.DigitalOutput(0xFFFF);
+	myGalil.DigitalOutput(0xF0F0);
 	// myGalil.DigitalByteOutput(1, 255); 
 
 	//myGalil.DigitalInput();
 
 	std::cout << myGalil.DigitalInput() << '\n';
+
+	std::cout << myGalil.DigitalBitInput(15) << '\n';
 
 	return 0;
 }
