@@ -143,3 +143,25 @@ bool Galil::DigitalBitInput(uint8_t bit) {
 		throw std::runtime_error("Error reading digital input.");
 	}
 }
+
+void Galil::SendUnsuccessfulCommand() {
+	Functions->GCommand(g, "abcde;", buffer, buffer_len, &num_bytes);
+}
+
+bool Galil::CheckSuccessfulWrite() {
+	/*
+	Functions->GCommand(g, "abcde;", buffer, buffer_len, &num_bytes);
+	GReturn response = Functions->GCommand(g, "TC 1;", buffer, buffer_len, &num_bytes);
+	if (response == G_NO_ERROR) {
+		std::cout << buffer;
+	}
+	*/ 
+
+	// buffer stores last response, if it has a '?', then it was an invalid command
+	for (int i = 0; i < num_bytes; i++) {
+		if (buffer[i] == '?') {
+			return 0;
+		}
+	}
+	return 1;
+}

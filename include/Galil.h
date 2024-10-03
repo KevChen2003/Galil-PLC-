@@ -118,6 +118,7 @@ public:
 															// GalilControl.lib
 	void SpeedControl(bool debug, int Motorchannel);		// same as above. Setpoint interpreted as counts per second
 
+	void SendUnsuccessfulCommand();
 
 	// OPERATOR OVERLOADS
 	// TODO: complete this function.

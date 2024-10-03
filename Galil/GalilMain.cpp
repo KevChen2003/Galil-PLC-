@@ -16,7 +16,11 @@ int main(void) {
 
 	// std::cout << myGalil.DigitalBitInput(4) << '\n';
 
-	std::cout << myGalil.DigitalByteInput(1) << '\n';
+	// std::cout << myGalil.DigitalByteInput(1) << '\n';
+
+	// myGalil.SendUnsuccessfulCommand();
+
+	std::cout << myGalil.CheckSuccessfulWrite() << '\n';
 
 	return 0;
 }
