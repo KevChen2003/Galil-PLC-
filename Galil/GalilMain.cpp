@@ -12,9 +12,11 @@ int main(void) {
 
 	//myGalil.DigitalInput();
 
-	std::cout << myGalil.DigitalInput() << '\n';
+	// std::cout << myGalil.DigitalInput() << '\n';
 
-	std::cout << myGalil.DigitalBitInput(15) << '\n';
+	// std::cout << myGalil.DigitalBitInput(4) << '\n';
+
+	std::cout << myGalil.DigitalByteInput(1) << '\n';
 
 	return 0;
 }

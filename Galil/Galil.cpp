@@ -59,38 +59,46 @@ void Galil::DigitalByteOutput(bool bank, uint8_t value) {
 uint16_t Galil::DigitalInput() {
 	std::string value = "";
 	for (int i = 0; i <= 15; i++) {
-		std::string command = "MG @IN[" + std::to_string(i) + "]; ";
-		GReturn response = Functions->GCommand(g, command.c_str(), buffer, buffer_len, &num_bytes);
-		//std::cout << buffer;
-		if (response == G_NO_ERROR) {
-
-			int start;
-
-			std::string buffer_str;
-			buffer_str = buffer;
-
-			if (buffer_str[0] == ' ') {
-				start = 1;
-			}
-			else {
-				start = 0;
-			}
-
-			if (start == 1) {
-				std::string val = buffer_str.substr(start, buffer_str.find('.') - 1);
-				value += val;
-			}
-			else {
-				value += buffer[0];
-			}
+		int val = DigitalBitInput(i);
+		if (val == 1) {
+			value += "1";
 		}
 		else {
-			throw std::runtime_error("Error reading digital input.");
+			value += "0";
 		}
 	}
 	std::cout << value << '\n';
 	return std::stoi(value, nullptr, 2);
 	// return 0;
+}
+
+uint8_t Galil::DigitalByteInput(bool bank) {
+	std::string value = "";
+	if (bank == 0) {
+		// low bank
+		for (int i = 0; i <= 7; i++) {
+			int val = DigitalBitInput(i);
+			if (val == 1) {
+				value += "1";
+			}
+			else {
+				value += "0";
+			}
+		}
+	}
+	else {
+		for (int i = 8; i <= 15; i++) {
+			int val = DigitalBitInput(i);
+			if (val == 1) {
+				value += "1";
+			}
+			else {
+				value += "0";
+			}
+		}
+	}
+	std::cout << value << '\n';
+	return std::stoi(value, nullptr, 2);
 }
 
 bool Galil::DigitalBitInput(uint8_t bit) {
