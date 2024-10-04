@@ -23,12 +23,24 @@ int main(void) {
 	// std::cout << myGalil.CheckSuccessfulWrite() << '\n';
 
 	//myGalil.AnalogInputRange(0, 1);
-	myGalil.AnalogOutput(0, 2.5);
+	// myGalil.AnalogOutput(0, 0.5);
 	//std::cout << myGalil.AnalogInput(0) << '\n';
 
 	// myGalil.WriteEncoder();
 
-	std::cout << myGalil.ReadEncoder() << '\n';
+	// std::cout << myGalil.ReadEncoder() << '\n';
+
+	myGalil.setSetPoint(5);
+
+	std::cout << "Setpoint: " << myGalil.getSetPoint() << '\n';
+
+	myGalil.setKp(1);
+	myGalil.setKi(2);
+	myGalil.setKd(3);
+
+	std::cout << "Kp " << myGalil.getKp() << '\n';
+	std::cout << "Ki " << myGalil.getKi() << '\n';
+	std::cout << "Kd " << myGalil.getKd() << '\n';
 
 	return 0;
 }

@@ -222,3 +222,35 @@ int Galil::ReadEncoder() {
 	std::string val = buffer_str.substr(0, buffer_str.find('\n'));
 	return std::stoi(val);
 }
+
+void Galil::setSetPoint(int s) {
+	setPoint = s;
+}
+
+double Galil::getSetPoint() {
+	return setPoint;
+}
+
+void Galil::setKp(double gain) {
+	ControlParameters[0] = gain;
+}
+
+double Galil::getKp() {
+	return ControlParameters[0];
+}
+
+void Galil::setKi(double gain) {
+	ControlParameters[1] = gain;
+}
+
+double Galil::getKi() {
+	return ControlParameters[1];
+}
+
+void Galil::setKd(double gain) {
+	ControlParameters[2] = gain;
+}
+
+double Galil::getKd() {
+	return ControlParameters[2];
+}
