@@ -22,8 +22,8 @@ int main(void) {
 
 	// std::cout << myGalil.CheckSuccessfulWrite() << '\n';
 
-	myGalil.AnalogOutput(0, 1.21);
-	myGalil.AnalogInput(0);
+	myGalil.AnalogOutput(0, 1.25);
+	std::cout << myGalil.AnalogInput(0) << '\n';
 
 	return 0;
 }
