@@ -289,14 +289,14 @@ Galil& Galil::operator=(const Galil& other) {
 		this->ControlParameters[2] = other.ControlParameters[2];
 		this->g = other.g;
 		this->Functions = other.Functions;
+		this->buffer_len = other.buffer_len;
 		// might need to test this buffer stuff
-		// memcpy(this->buffer, other.buffer, buffer_len);
+		memcpy(this->buffer, other.buffer, other.buffer_len);
 		/*
 		for (int i = 0; i < buffer_len; ++i) {
 			this->buffer[i] = other.buffer[i];
 		}
-		*/ 
-		this->buffer_len = other.buffer_len;
+		*/
 		this->num_bytes = other.num_bytes;
 		this->response = other.response;
 	}
