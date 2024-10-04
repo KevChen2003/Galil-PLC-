@@ -169,3 +169,35 @@ bool Galil::CheckSuccessfulWrite() {
 	}
 	return 1;
 }
+
+float Galil::AnalogInput(uint8_t channel) {
+	std::string command = "MG @AN[" + std::to_string(channel) + "];";
+	response = Functions->GCommand(g, command.c_str(), buffer, buffer_len, &num_bytes);
+	if (response == G_NO_ERROR) {
+		std::cout << buffer;
+		return 0;
+	}
+	/*
+	std::string command = "AQ " + std::to_string(channel) + ",0;";
+	response = Functions->GCommand(g, command.c_str(), buffer, buffer_len, &num_bytes);
+	if (response == G_NO_ERROR) {
+		response = Functions->GCommand(g, "MG @AN[0];", buffer, buffer_len, &num_bytes);
+		if (response == G_NO_ERROR) {
+			std::cout << buffer;
+			return 0;
+		}
+		else {
+			throw std::runtime_error("Error reading analog input.");
+		}
+	}
+	else {
+		throw std::runtime_error("Error setting analog input channel.");
+	}
+	*/ 
+}
+
+void Galil::AnalogOutput(uint8_t channel, double voltage) {
+	// might need to round voltage to 2dp manually, but do it later
+	std::string command = "AO " + std::to_string(channel) + "," + std::to_string(voltage) + ";";
+	response = Functions->GCommand(g, command.c_str(), buffer, buffer_len, &num_bytes);
+}
