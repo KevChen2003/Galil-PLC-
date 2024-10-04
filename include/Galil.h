@@ -120,6 +120,8 @@ public:
 
 	void SendUnsuccessfulCommand();
 
+	void PrintBuffer();
+
 	// OPERATOR OVERLOADS
 	// TODO: complete this function.
 	friend std::ostream& operator<<(std::ostream& output, Galil& galil);	// Operator overload for '<<' operator. So the user can say cout << Galil;

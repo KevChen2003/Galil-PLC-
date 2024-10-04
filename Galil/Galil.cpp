@@ -280,3 +280,29 @@ std::ostream& operator<<(std::ostream& output, Galil& galil) {
 	}
 	return output;
 }
+
+Galil& Galil::operator=(const Galil& other) {
+	if (this != &other) {
+		this->setPoint = other.setPoint;
+		this->ControlParameters[0] = other.ControlParameters[0];
+		this->ControlParameters[1] = other.ControlParameters[1];
+		this->ControlParameters[2] = other.ControlParameters[2];
+		this->g = other.g;
+		this->Functions = other.Functions;
+		// might need to test this buffer stuff
+		// memcpy(this->buffer, other.buffer, buffer_len);
+		/*
+		for (int i = 0; i < buffer_len; ++i) {
+			this->buffer[i] = other.buffer[i];
+		}
+		*/ 
+		this->buffer_len = other.buffer_len;
+		this->num_bytes = other.num_bytes;
+		this->response = other.response;
+	}
+	return *this;
+}
+
+void Galil::PrintBuffer() {
+	std::cout << "Buffer: " << buffer << '\n';
+}

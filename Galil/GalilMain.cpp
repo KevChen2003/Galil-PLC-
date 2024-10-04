@@ -43,8 +43,30 @@ int main(void) {
 	std::cout << "Ki " << myGalil.getKi() << '\n';
 	std::cout << "Kd " << myGalil.getKd() << '\n';
 	*/ 
-
+	/*
 	std::cout << myGalil;
+
+	myGalil.setSetPoint(5);
+
+	myGalil.setKp(1);
+	myGalil.setKi(2);
+	myGalil.setKd(3);
+
+
+	Galil galil2 = myGalil;
+
+	std::cout << galil2;
+
+	std::cout << "Setpoint: " << galil2.getSetPoint() << '\n';
+	std::cout << "Kp " << galil2.getKp() << '\n';
+	std::cout << "Ki " << galil2.getKi() << '\n';
+	std::cout << "Kd " << galil2.getKd() << '\n';
+	*/
+
+	myGalil.AnalogInput(0);
+	Galil galil2 = myGalil;
+	myGalil.PrintBuffer();
+	galil2.PrintBuffer();
 
 
 	return 0;
