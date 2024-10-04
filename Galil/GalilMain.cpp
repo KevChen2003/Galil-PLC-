@@ -22,9 +22,11 @@ int main(void) {
 
 	// std::cout << myGalil.CheckSuccessfulWrite() << '\n';
 
-	myGalil.AnalogInputRange(0, 1);
-	myGalil.AnalogOutput(0, 9.5);
-	std::cout << myGalil.AnalogInput(0) << '\n';
+	//myGalil.AnalogInputRange(0, 1);
+	//myGalil.AnalogOutput(0, 9.5);
+	//std::cout << myGalil.AnalogInput(0) << '\n';
+
+	myGalil.WriteEncoder();
 
 	return 0;
 }

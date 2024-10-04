@@ -209,3 +209,10 @@ void Galil::AnalogInputRange(uint8_t channel, uint8_t range) {
 	std::string command = "DQ " + std::to_string(channel) + "," + std::to_string(range) + ";";
 	response = Functions->GCommand(g, command.c_str(), buffer, buffer_len, &num_bytes);
 }
+
+void Galil::WriteEncoder() {
+	// make sure with the spec that command si good, command seems to be WE n1,n2; for 2 encoders, but 
+	// this is working rn
+	response = Functions->GCommand(g, "WE 0;", buffer, buffer_len, &num_bytes);
+	std::cout << buffer;
+}
