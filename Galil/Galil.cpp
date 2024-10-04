@@ -254,3 +254,29 @@ void Galil::setKd(double gain) {
 double Galil::getKd() {
 	return ControlParameters[2];
 }
+
+std::ostream& operator<<(std::ostream& output, Galil& galil) {
+	char info[2048];
+	int info_len = sizeof(info);
+	galil.response = galil.Functions->GInfo(galil.g, info, info_len);
+
+	if (galil.response == G_NO_ERROR) {
+		output << "GInfo: " << info << "\n\n";
+	}
+	else {
+		std::runtime_error("Error retrieving GInfo.");
+	}
+
+	char version[2048];
+	int version_len = sizeof(version);
+
+	galil.response = galil.Functions->GVersion(version, version_len);
+
+	if (galil.response == G_NO_ERROR) {
+		output << "GVersion: " << version << "\n\n";
+	}
+	else {
+		std::runtime_error("Error retriving GVersion.");
+	}
+	return output;
+}

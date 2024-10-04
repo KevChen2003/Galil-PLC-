@@ -30,6 +30,7 @@ int main(void) {
 
 	// std::cout << myGalil.ReadEncoder() << '\n';
 
+	/*
 	myGalil.setSetPoint(5);
 
 	std::cout << "Setpoint: " << myGalil.getSetPoint() << '\n';
@@ -41,6 +42,10 @@ int main(void) {
 	std::cout << "Kp " << myGalil.getKp() << '\n';
 	std::cout << "Ki " << myGalil.getKi() << '\n';
 	std::cout << "Kd " << myGalil.getKd() << '\n';
+	*/ 
+
+	std::cout << myGalil;
+
 
 	return 0;
 }
