@@ -23,10 +23,12 @@ int main(void) {
 	// std::cout << myGalil.CheckSuccessfulWrite() << '\n';
 
 	//myGalil.AnalogInputRange(0, 1);
-	//myGalil.AnalogOutput(0, 9.5);
+	myGalil.AnalogOutput(0, 2.5);
 	//std::cout << myGalil.AnalogInput(0) << '\n';
 
-	myGalil.WriteEncoder();
+	// myGalil.WriteEncoder();
+
+	std::cout << myGalil.ReadEncoder() << '\n';
 
 	return 0;
 }

@@ -214,5 +214,11 @@ void Galil::WriteEncoder() {
 	// make sure with the spec that command si good, command seems to be WE n1,n2; for 2 encoders, but 
 	// this is working rn
 	response = Functions->GCommand(g, "WE 0;", buffer, buffer_len, &num_bytes);
-	std::cout << buffer;
+}
+
+int Galil::ReadEncoder() {
+	response = Functions->GCommand(g, "QE 0;", buffer, buffer_len, &num_bytes);
+	std::string buffer_str = buffer;
+	std::string val = buffer_str.substr(0, buffer_str.find('\n'));
+	return std::stoi(val);
 }
