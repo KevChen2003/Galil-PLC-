@@ -204,3 +204,8 @@ void Galil::AnalogOutput(uint8_t channel, double voltage) {
 	std::string command = "AO " + std::to_string(channel) + "," + std::to_string(voltage) + ";";
 	response = Functions->GCommand(g, command.c_str(), buffer, buffer_len, &num_bytes);
 }
+
+void Galil::AnalogInputRange(uint8_t channel, uint8_t range) {
+	std::string command = "DQ " + std::to_string(channel) + "," + std::to_string(range) + ";";
+	response = Functions->GCommand(g, command.c_str(), buffer, buffer_len, &num_bytes);
+}

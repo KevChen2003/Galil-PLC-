@@ -10,7 +10,7 @@ int main(void) {
 	// myGalil.DigitalOutput(0xF0F0);
 	// myGalil.DigitalByteOutput(1, 255); 
 
-	//myGalil.DigitalInput();
+	// myGalil.DigitalInput();
 
 	// std::cout << myGalil.DigitalInput() << '\n';
 
@@ -22,7 +22,8 @@ int main(void) {
 
 	// std::cout << myGalil.CheckSuccessfulWrite() << '\n';
 
-	myGalil.AnalogOutput(0, 1.25);
+	myGalil.AnalogInputRange(0, 1);
+	myGalil.AnalogOutput(0, 9.5);
 	std::cout << myGalil.AnalogInput(0) << '\n';
 
 	return 0;
