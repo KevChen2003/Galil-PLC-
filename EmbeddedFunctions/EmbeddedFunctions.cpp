@@ -7,6 +7,8 @@ using namespace System::Net::Sockets;
 using namespace System::IO;
 
 // assume don't need to write constructor since nothing needs to be initialized in it
+EmbeddedFunctions::EmbeddedFunctions() {
+}
 
 EmbeddedFunctions::~EmbeddedFunctions() {
 	this->GClose();
