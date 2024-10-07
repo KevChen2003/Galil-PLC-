@@ -58,8 +58,8 @@ private:
 	// Add any additional member variables and functions as required
 	TcpClient^ Client;
 	NetworkStream^ Stream;
-	const int bufferSize = 2048;
-	const String^ SimulatorIpAddress = "127.0.0.1";
-	const int Port = 26000;
-	const String^ PhysicalGalilIpAddress = "192.168.0.120";
+	int bufferSize = 2048;
+	String^ SimulatorIpAddress = "127.0.0.1";
+	int Port = 26000;
+	String^ PhysicalGalilIpAddress = "192.168.0.120";
 };
