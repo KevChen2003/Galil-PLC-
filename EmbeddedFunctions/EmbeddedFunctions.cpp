@@ -1,5 +1,6 @@
 #include "EmbeddedFunctions.h"
 #include <iostream>
+#include <msclr/marshal_cppstd.h>
 #using <System.dll>
 using namespace System; 
 using namespace System::Net::Sockets;
@@ -24,7 +25,9 @@ void EmbeddedFunctions::GOpen(String^ address, const int port) {
 		std::cout << "Connected to Galil Controller" << '\n';
 	}
 	catch (SocketException^ e) {
-		std::cerr << "Socket Exception: " << '\n';
+		// converting String^ to std::string so that it can be output
+		std::string ErrorMessage = msclr::interop::marshal_as<std::string>(e->Message);
+		std::cerr << "Socket Exception: " << ErrorMessage << '\n';
 		throw gcnew Exception("Socket Exception error when connecting to Galil Controller.");
 	}
 }
@@ -39,3 +42,27 @@ void EmbeddedFunctions::GClose() {
 	std::cout << "Connection closed" << '\n';
 }
 
+String^ EmbeddedFunctions::GCommand(String^ command) { 
+	if (Client == nullptr || Stream == nullptr) {
+		throw gcnew Exception("No active connection to Galil Controller.");
+	}
+
+	try {
+		if (!command->EndsWith(";")) {
+			command += ";";
+		}
+		array<uint8_t>^ SendData = gcnew array<uint8_t>(64);
+		array<uint8_t>^ RecvData = gcnew array<uint8_t>(2048);
+		SendData = System::Text::Encoding::ASCII->GetBytes(command);
+		Stream->Write(SendData, 0, SendData->Length);
+		Threading::Thread::Sleep(10);
+		Stream->Read(RecvData, 0, RecvData->Length);
+		String^ Response = System::Text::Encoding::ASCII->GetString(RecvData);
+		return Response;
+	}
+	catch (Exception^ e) {
+		std::string ErrorMessage = msclr::interop::marshal_as<std::string>(e->Message);
+		std::cerr << "Exception found at: " << ErrorMessage << '\n';
+		throw gcnew Exception("Failed to send command to Galil Controller.");
+	}
+}
