@@ -62,7 +62,7 @@ String^ EmbeddedFunctions::GCommand(String^ command) {
 	}
 	catch (Exception^ e) {
 		std::string ErrorMessage = msclr::interop::marshal_as<std::string>(e->Message);
-		std::cerr << "Exception found at: " << ErrorMessage << '\n';
+		std::cerr << "Exception found when sending command: " << ErrorMessage << '\n';
 		throw gcnew Exception("Failed to send command to Galil Controller.");
 	}
 }
