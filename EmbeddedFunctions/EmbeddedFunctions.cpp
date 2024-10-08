@@ -61,6 +61,13 @@ String^ EmbeddedFunctions::GCommand(String^ command) {
 		Threading::Thread::Sleep(10);
 		Stream->Read(RecvData, 0, RecvData->Length);
 		String^ Response = System::Text::Encoding::ASCII->GetString(RecvData);
+
+		// honestly probably not needed, seems like the exception is already caught
+		for (int i = 0; i < Response->Length; i++) {
+			if (Response[i] == '?') {
+				throw gcnew Exception("Unknown Command.");
+			}
+		}
 		return Response;
 	}
 	catch (Exception^ e) {

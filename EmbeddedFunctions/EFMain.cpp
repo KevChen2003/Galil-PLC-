@@ -9,7 +9,8 @@ int main(void) {
 	String^ address = "127.0.0.1"; // simulator
 	int port = 26000;
 	EF->GOpen(address, port);
-	String^ Response = EF->GCommand("AO 0,2.5");
+	//String^ Response = EF->GCommand("AO 0,2.5");
+	String^ Response = EF->GCommand("abcde");
 	std::string StrResponse = msclr::interop::marshal_as<std::string>(Response);
 	std::cout << "Response: " << StrResponse << '\n';
 
