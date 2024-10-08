@@ -1,7 +1,8 @@
-#include "EmbeddedFunctions.h"
-#include <iostream>
-#include <msclr/marshal_cppstd.h>
 #using <System.dll>
+#include <msclr/marshal_cppstd.h>
+#include <iostream>
+#include "EmbeddedFunctions.h"
+
 using namespace System; 
 using namespace System::Net::Sockets;
 using namespace System::IO;
