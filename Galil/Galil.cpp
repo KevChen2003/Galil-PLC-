@@ -281,25 +281,23 @@ std::ostream& operator<<(std::ostream& output, Galil& galil) {
 	return output;
 }
 
+// need to fix this
+// Copy constructor to copy the state of all elements within the object other.
+															// It should construct a new EmbeddedFunctions object and open a separate connection
+															// (i.e., each class will have a unique value of the GCon g). All other data members
+															// should be transferred.
 Galil& Galil::operator=(const Galil& other) {
-	if (this != &other) {
-		this->setPoint = other.setPoint;
-		this->ControlParameters[0] = other.ControlParameters[0];
-		this->ControlParameters[1] = other.ControlParameters[1];
-		this->ControlParameters[2] = other.ControlParameters[2];
-		this->g = other.g;
-		this->Functions = other.Functions;
-		this->buffer_len = other.buffer_len;
-		// might need to test this buffer stuff
-		memcpy(this->buffer, other.buffer, other.buffer_len);
-		/*
-		for (int i = 0; i < buffer_len; ++i) {
-			this->buffer[i] = other.buffer[i];
-		}
-		*/
-		this->num_bytes = other.num_bytes;
-		this->response = other.response;
+	if (this == &other) {
+		// self assignment
+		return *this;
 	}
+
+	Functions = new EmbeddedFunctions(*other.Functions);
+	std::string defaultAddress = other.defaultAddress;
+	setPoint = other.setPoint;
+	std::copy(std::begin(other.ControlParameters), std::end(other.ControlParameters), std::begin(this->ControlParameters));
+	response = Functions->GOpen(defaultAddress.c_str(), &g);
+
 	return *this;
 }
 
