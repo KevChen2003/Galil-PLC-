@@ -14,26 +14,26 @@ int main(void) {
 	// myGalil.DigitalByteOutput(1, 255); 
 
 	// myGalil.DigitalInput();
-	/*
+	
 	std::cout << myGalil.DigitalInput() << '\n';
 
 	std::cout << myGalil.DigitalBitInput(4) << '\n';
 
 	std::cout << myGalil.DigitalByteInput(0) << '\n';
-	*/
+	
 	// std::cout << myGalil;
 
 	// myGalil.SendUnsuccessfulCommand();
 
 	// std::cout << myGalil.CheckSuccessfulWrite() << '\n';
 
-	// myGalil.AnalogInputRange(0, 1);
-	// myGalil.AnalogOutput(0, 0.0);
+	myGalil.AnalogInputRange(0, 1);
+	myGalil.AnalogOutput(0, 3.0);
 	// std::cout << myGalil.AnalogInput(0) << '\n';
 
-	// myGalil.WriteEncoder();
+	myGalil.WriteEncoder();
 	
-	// std::cout << myGalil.ReadEncoder() << '\n';
+	std::cout << myGalil.ReadEncoder() << '\n';
 	/*
 	ConsoleKeyInfo key;
 

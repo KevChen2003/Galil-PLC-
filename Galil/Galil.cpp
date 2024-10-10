@@ -27,12 +27,6 @@ Galil::Galil(const Galil& other) {
 Galil::~Galil() {
 	response = Functions->GClose(g);
 	// delete Functions;
-
-	// comment out for now, but it should be here it's just a memory issue that needs to be addressed
-	// comment out if not using default constructor 
-	// if (Functions) {
-	// 	delete Functions; // only delete Functions if it was dynamically allocated
-	// }
 }
 
 void Galil::DigitalOutput(uint16_t value) {
@@ -67,9 +61,9 @@ uint16_t Galil::DigitalInput() {
 			value += "0";
 		}
 	}
+	// prints out value in bit form
 	std::cout << value << '\n';
 	return std::stoi(value, nullptr, 2);
-	// return 0;
 }
 
 uint8_t Galil::DigitalByteInput(bool bank) {
@@ -104,7 +98,6 @@ uint8_t Galil::DigitalByteInput(bool bank) {
 bool Galil::DigitalBitInput(uint8_t bit) {
 	std::string command = "MG @IN[" + std::to_string(bit) + "]; ";
 	response = Functions->GCommand(g, command.c_str(), buffer, buffer_len, &num_bytes);
-	// std::cout << buffer; 
 	if (response == G_NO_ERROR) {
 
 		int start;
@@ -154,7 +147,7 @@ bool Galil::CheckSuccessfulWrite() {
 	if (response != G_NO_ERROR) {
 		return 0;
 	}
-	/*
+	/* code for checking if buffer has '\n' == success
 	for (int i = 0; i < num_bytes; i++) {
 		if (buffer[i] == '\n') {
 			return 1;
@@ -179,28 +172,11 @@ float Galil::AnalogInput(uint8_t channel) {
 		std::string val = buffer_str.substr(0, buffer_str.find('\n'));
 		return std::stof(val);
 	}
-	
-	/*
-	std::string command = "AQ " + std::to_string(channel) + ",0;";
-	response = Functions->GCommand(g, command.c_str(), buffer, buffer_len, &num_bytes);
-	if (response == G_NO_ERROR) {
-		response = Functions->GCommand(g, "MG @AN[0];", buffer, buffer_len, &num_bytes);
-		if (response == G_NO_ERROR) {
-			std::cout << buffer;
-			return 0;
-		}
-		else {
-			throw std::runtime_error("Error reading analog input.");
-		}
-	}
-	else {
-		throw std::runtime_error("Error setting analog input channel.");
-	}
-	*/
 }
 
 void Galil::AnalogOutput(uint8_t channel, double voltage) {
-	// might need to round voltage to 2dp manually, but do it later
+	// round voltage to 2dp
+	voltage = round(voltage * 100.0) / 100.0;
 	std::string command = "AO " + std::to_string(channel) + "," + std::to_string(voltage) + ";";
 	response = Functions->GCommand(g, command.c_str(), buffer, buffer_len, &num_bytes);
 }
@@ -211,8 +187,6 @@ void Galil::AnalogInputRange(uint8_t channel, uint8_t range) {
 }
 
 void Galil::WriteEncoder() {
-	// make sure with the spec that command si good, command seems to be WE n1,n2; for 2 encoders, but 
-	// this is working rn
 	response = Functions->GCommand(g, "WE 0;", buffer, buffer_len, &num_bytes);
 }
 
