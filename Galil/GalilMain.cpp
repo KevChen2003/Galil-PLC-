@@ -10,26 +10,28 @@ int main(void) {
 	//Galil myGalil = Galil(&funcs, "192.168.0.120 -d");
 	Galil myGalil(&funcs, "192.168.0.120 -d");
 
-	myGalil.DigitalOutput(0xF0F0);
-	// myGalil.DigitalByteOutput(1, 255); 
+	// myGalil.DigitalOutput(0xFFFF);
+	// myGalil.DigitalByteOutput(0, 255); 
 
 	// myGalil.DigitalInput();
+	
+	myGalil.DigitalBitOutput(1,4);
 	
 	std::cout << myGalil.DigitalInput() << '\n';
 
 	std::cout << myGalil.DigitalBitInput(4) << '\n';
 
-	std::cout << myGalil.DigitalByteInput(0) << '\n';
+	std::cout << myGalil.DigitalByteInput(1) << '\n';
 	
 	// std::cout << myGalil;
 
 	// myGalil.SendUnsuccessfulCommand();
 
-	// std::cout << myGalil.CheckSuccessfulWrite() << '\n';
+	std::cout << myGalil.CheckSuccessfulWrite() << '\n';
 
-	myGalil.AnalogInputRange(0, 1);
+	myGalil.AnalogInputRange(0, 2);
 	myGalil.AnalogOutput(0, 3.0);
-	// std::cout << myGalil.AnalogInput(0) << '\n';
+	std::cout << myGalil.AnalogInput(0) << '\n';
 
 	myGalil.WriteEncoder();
 	
@@ -47,7 +49,7 @@ int main(void) {
 		}
 	}
 	*/
-	/*
+	
 	myGalil.setSetPoint(5);
 
 	std::cout << "Setpoint: " << myGalil.getSetPoint() << '\n';
@@ -62,7 +64,7 @@ int main(void) {
 	
 	
 	std::cout << myGalil;
-	*/
+	
 
 	myGalil.setSetPoint(5);
 
@@ -80,7 +82,6 @@ int main(void) {
 	std::cout << "Ki " << galil2.getKi() << '\n';
 	std::cout << "Kd " << galil2.getKd() << '\n';
 	
-
 	/*
 	myGalil.AnalogInput(0);
 	Galil galil2 = myGalil;

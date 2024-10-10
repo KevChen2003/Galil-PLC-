@@ -35,6 +35,9 @@ void Galil::DigitalOutput(uint16_t value) {
 
 	std::string command = "OP " + std::to_string(low_bytes) + "," + std::to_string(high_bytes) + ";";
 	response = Functions->GCommand(g, command.c_str(), buffer, buffer_len, &num_bytes);
+	if (response != G_NO_ERROR) {
+		throw std::runtime_error("Error setting digital output");
+	}
 }
 
 void Galil::DigitalByteOutput(bool bank, uint8_t value) {
@@ -45,25 +48,50 @@ void Galil::DigitalByteOutput(bool bank, uint8_t value) {
 	}
 	else {
 		// high bits
-		command = "OP 0," + std::to_string(value) + ";";
+		int lowbank = DigitalByteInput(0);
+		command = "OP " + std::to_string(lowbank) + "," + std::to_string(value) + ";";
 	}
 	response = Functions->GCommand(g, command.c_str(), buffer, buffer_len, &num_bytes);
+	if (response != G_NO_ERROR) {
+		throw std::runtime_error("Error setting digital byte output");
+	}
 }
 
 uint16_t Galil::DigitalInput() {
 	std::string value = "";
 	for (int i = 0; i <= 15; i++) {
 		int val = DigitalBitInput(i);
+		// storing in reverse since LEDs are arranged from least to most significant bits
 		if (val == 1) {
-			value += "1";
+			value = "1" + value;
 		}
 		else {
-			value += "0";
+			value = "0" + value;
 		}
 	}
 	// prints out value in bit form
-	std::cout << value << '\n';
+	// std::cout << "Digital Input Bits: " << value << '\n';
 	return std::stoi(value, nullptr, 2);
+}
+
+void Galil::DigitalBitOutput(bool val, uint8_t bit) {
+	uint16_t bitOutput = DigitalInput();
+
+	if (bit > 15) {
+		throw std::runtime_error("Bit value must be between 0-15");
+	}
+
+	if (val == 1) {
+		// set the bit to 1 using OR operation
+		bitOutput |= (1 << bit);
+	}
+	else {
+		// set the bit to 0 using AND operation, (1 << bit) creates a 1 bit mask like 00100
+		// negating it creates the reverse, 11011, allowing you to set that one bit to 0, and the rest
+		// are kept to their original
+		bitOutput &= ~(1 << bit);
+	}
+	DigitalOutput(bitOutput);
 }
 
 uint8_t Galil::DigitalByteInput(bool bank) {
@@ -72,26 +100,28 @@ uint8_t Galil::DigitalByteInput(bool bank) {
 		// low bank
 		for (int i = 0; i <= 7; i++) {
 			int val = DigitalBitInput(i);
+			// storing in reverse since LEDs are arranged from least to most significant bits
 			if (val == 1) {
-				value += "1";
+				value = "1" + value;
 			}
 			else {
-				value += "0";
+				value = "0" + value;
 			}
 		}
 	}
 	else {
 		for (int i = 8; i <= 15; i++) {
 			int val = DigitalBitInput(i);
+			// storing in reverse since LEDs are arranged from least to most significant bits
 			if (val == 1) {
-				value += "1";
+				value = "1" + value;
 			}
 			else {
-				value += "0";
+				value = "0" + value;
 			}
 		}
 	}
-	std::cout << value << '\n';
+	// std::cout << value << '\n';
 	return std::stoi(value, nullptr, 2);
 }
 
@@ -255,11 +285,6 @@ std::ostream& operator<<(std::ostream& output, Galil& galil) {
 	return output;
 }
 
-// need to fix this
-// Copy constructor to copy the state of all elements within the object other.
-															// It should construct a new EmbeddedFunctions object and open a separate connection
-															// (i.e., each class will have a unique value of the GCon g). All other data members
-															// should be transferred.
 Galil& Galil::operator=(const Galil& other) {
 	if (this == &other) {
 		// self assignment
