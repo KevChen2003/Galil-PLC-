@@ -69,8 +69,6 @@ uint16_t Galil::DigitalInput() {
 			value = "0" + value;
 		}
 	}
-	// prints out value in bit form
-	// std::cout << "Digital Input Bits: " << value << '\n';
 	return std::stoi(value, nullptr, 2);
 }
 
@@ -121,8 +119,6 @@ uint8_t Galil::DigitalByteInput(bool bank) {
 			}
 		}
 	}
-	// std::cout << "Digital Byte Input: " << value << '\n';
-	// std::cout << "Value: " << std::stoi(value, nullptr, 2) << '\n';
 	return std::stoi(value, nullptr, 2);
 }
 
@@ -145,7 +141,6 @@ bool Galil::DigitalBitInput(uint8_t bit) {
 
 		if (start == 1) {
 			std::string val = buffer_str.substr(start, buffer_str.find('.') - 1);
-			// return std::stoi(val);
 			if (val == "1") {
 				return 1;
 			}
@@ -154,7 +149,6 @@ bool Galil::DigitalBitInput(uint8_t bit) {
 			}
 		}
 		else {
-			// return std::stoi(std::to_string(buffer[0]));
 			if (buffer[0] == '1') {
 				return 1;
 			}
