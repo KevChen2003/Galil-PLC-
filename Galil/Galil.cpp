@@ -121,7 +121,8 @@ uint8_t Galil::DigitalByteInput(bool bank) {
 			}
 		}
 	}
-	// std::cout << value << '\n';
+	// std::cout << "Digital Byte Input: " << value << '\n';
+	// std::cout << "Value: " << std::stoi(value, nullptr, 2) << '\n';
 	return std::stoi(value, nullptr, 2);
 }
 

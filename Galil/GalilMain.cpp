@@ -11,31 +11,37 @@ int main(void) {
 	Galil myGalil(&funcs, "192.168.0.120 -d");
 
 	// myGalil.DigitalOutput(0xFFFF);
-	// myGalil.DigitalByteOutput(0, 255); 
-
-	// myGalil.DigitalInput();
 	
-	myGalil.DigitalBitOutput(1,4);
+	myGalil.DigitalByteOutput(0, 255); 
+
+	// std::cout << myGalil.DigitalInput() << '\n';
+	
+	// myGalil.DigitalBitOutput(0,4);
 	
 	std::cout << myGalil.DigitalInput() << '\n';
-
+	
 	std::cout << myGalil.DigitalBitInput(4) << '\n';
 
-	std::cout << myGalil.DigitalByteInput(1) << '\n';
+	int val = myGalil.DigitalByteInput(0);
+	std::cout << val << '\n';
+
+	int val2 = myGalil.DigitalByteInput(1);
+	std::cout << val2 << '\n';
 	
-	// std::cout << myGalil;
+	std::cout << myGalil;
 
 	// myGalil.SendUnsuccessfulCommand();
-
+	
 	std::cout << myGalil.CheckSuccessfulWrite() << '\n';
 
 	myGalil.AnalogInputRange(0, 2);
-	myGalil.AnalogOutput(0, 3.0);
+	myGalil.AnalogOutput(0, 0.0);
 	std::cout << myGalil.AnalogInput(0) << '\n';
 
-	myGalil.WriteEncoder();
+	// myGalil.WriteEncoder();
 	
 	std::cout << myGalil.ReadEncoder() << '\n';
+	
 	/*
 	ConsoleKeyInfo key;
 
