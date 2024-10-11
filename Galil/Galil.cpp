@@ -204,22 +204,36 @@ void Galil::AnalogOutput(uint8_t channel, double voltage) {
 	voltage = round(voltage * 100.0) / 100.0;
 	std::string command = "AO " + std::to_string(channel) + "," + std::to_string(voltage) + ";";
 	response = Functions->GCommand(g, command.c_str(), buffer, buffer_len, &num_bytes);
+	if (response != G_NO_ERROR) {
+		throw std::runtime_error("Error setting analog output.");
+	}
 }
 
 void Galil::AnalogInputRange(uint8_t channel, uint8_t range) {
 	std::string command = "AQ " + std::to_string(channel) + "," + std::to_string(range) + ";";
 	response = Functions->GCommand(g, command.c_str(), buffer, buffer_len, &num_bytes);
+	if (response != G_NO_ERROR) {
+		throw std::runtime_error("Error setting input range.");
+	}
 }
 
 void Galil::WriteEncoder() {
 	response = Functions->GCommand(g, "WE 0;", buffer, buffer_len, &num_bytes);
+	if (response != G_NO_ERROR) {
+		throw std::runtime_error("Error writing to encoder.");
+	}
 }
 
 int Galil::ReadEncoder() {
 	response = Functions->GCommand(g, "QE 0;", buffer, buffer_len, &num_bytes);
-	std::string buffer_str = buffer;
-	std::string val = buffer_str.substr(0, buffer_str.find('\n'));
-	return std::stoi(val);
+	if (response == G_NO_ERROR) {
+		std::string buffer_str = buffer;
+		std::string val = buffer_str.substr(0, buffer_str.find('\n'));
+		return std::stoi(val);
+	}
+	else {
+		throw std::runtime_error("Error reading from encoder.");
+	}
 }
 
 void Galil::setSetPoint(int s) {

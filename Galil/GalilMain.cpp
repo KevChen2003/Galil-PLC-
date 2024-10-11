@@ -38,7 +38,7 @@ int main(void) {
 	myGalil.AnalogOutput(0, 0.0);
 	std::cout << myGalil.AnalogInput(0) << '\n';
 
-	// myGalil.WriteEncoder();
+	myGalil.WriteEncoder();
 	
 	std::cout << myGalil.ReadEncoder() << '\n';
 	
